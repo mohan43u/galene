@@ -1,0 +1,15 @@
+services:
+  galene:
+    container_name: galene
+    image: galene:latest
+    ports:
+      - 8443:8443
+    volumes:
+      - ./data:/galene/data
+      - ./groups:/galene/groups
+    restart: unless-stopped
+    build:
+      context: ../
+      dockerfile: container/Containerfile
+      tags:
+        - galene
