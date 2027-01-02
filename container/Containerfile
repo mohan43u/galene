@@ -1,10 +1,9 @@
 FROM docker.io/golang:latest as builder
-RUN --mount=type=bind,source=/,target=/galene-src,rw sh -c 'cd /galene-src && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" && (cd galenectl; CGO_ENABLED=0 go build -trimpath -ldflags "-s -w") && mkdir -p /galene && cp -rv galene galenectl/galenectl static data groups /galene/'
+RUN --mount=type=bind,source=/,target=/galene-src,rw sh -c 'cd /galene-src && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" && (cd galenectl; CGO_ENABLED=0 go build -trimpath -ldflags "-s -w") && mkdir -p /galene && cp -rv galene galenectl/galenectl static /galene/'
 
 FROM scratch
 COPY --from=builder /galene /galene
-VOLUME ["/galene/data"]
-VOLUME ["/galene/groups"]
+VOLUME ["/galene/data", "/galene/groups"]
 EXPOSE 8443
 WORKDIR /galene
 ENTRYPOINT ["/galene/galene"]
